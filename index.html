@@ -32,12 +32,18 @@
         const SUPABASE_URL = 'https://gjdggiucuncpilaxcoqh.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_bA9Ja0G-w95EPzEfjwvjEw_IFJxtaaS';
 
-        // Inisialisasi Client Supabase
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let sb = null;
+        try {
+            if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
+                sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (err) {
+            console.warn('Supabase belum dikonfigurasi:', err.message);
+        }
     </script>
 
     <!-- ==================== NAVBAR ==================== -->
-    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 no-print">
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
@@ -50,30 +56,20 @@
                     </div>
                 </div>
 
-                <!-- Menu Navigasi Desktop -->
-                <div class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                    <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition bg-white text-emerald-700 shadow-sm">
+                <!-- Menu Navigasi Utama -->
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full">
+                    <button type="button" onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-emerald-700 shadow-sm whitespace-nowrap">
                         Beranda
                     </button>
-                    <button onclick="switchTab('daftar')" id="nav-daftar" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                    <button type="button" onclick="switchTab('daftar')" id="nav-daftar" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
                         Formulir Daftar
                     </button>
-                    <button onclick="switchTab('cek')" id="nav-cek" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
+                    <button type="button" onclick="switchTab('cek')" id="nav-cek" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition whitespace-nowrap">
                         Cek Status & Cetak
                     </button>
-                    <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                    <button type="button" onclick="switchTab('admin')" id="nav-admin" class="nav-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap">
                         <i data-lucide="shield-check" class="w-4 h-4"></i> Panitia
                     </button>
-                </div>
-
-                <!-- Menu Mobile Dropdown Trigger -->
-                <div class="md:hidden flex items-center">
-                    <select onchange="switchTab(this.value)" id="mobile-nav" class="bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                        <option value="beranda">Beranda</option>
-                        <option value="daftar">Formulir Daftar</option>
-                        <option value="cek">Cek Status & Cetak</option>
-                        <option value="admin">Portal Panitia</option>
-                    </select>
                 </div>
             </div>
         </div>
@@ -81,7 +77,7 @@
 
     <!-- ==================== ALERT BANNER JIKA API KEY BELUM DIISI ==================== -->
     <div id="config-warning" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-3 text-amber-800 text-sm text-center no-print">
-        <strong>Perhatian Developer:</strong> Anda belum memasukkan <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> di dalam file <code>index.html</code>.
+        <strong>Perhatian Developer:</strong> Anda belum memasukkan <code>SUPABASE_URL</code> dan <code>SUPABASE_ANON_KEY</code> di dalam file <code>index.html</code>. Menu tetap bisa dibuka, namun fitur simpan/ambil data database aktif setelah credential diisi.
     </div>
 
     <!-- ==================== MAIN CONTAINER ==================== -->
@@ -101,10 +97,10 @@
                         Sistem pendaftaran daring terpadu untuk calon peserta didik baru lulusan SD/MI sederajat. Daftar dari rumah, pantau verifikasi berkas secara real-time.
                     </p>
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button onclick="switchTab('daftar')" class="px-6 py-3.5 bg-white text-emerald-800 hover:bg-emerald-50 font-bold rounded-xl shadow-md transition flex items-center gap-2">
+                        <button type="button" onclick="switchTab('daftar')" class="px-6 py-3.5 bg-white text-emerald-800 hover:bg-emerald-50 font-bold rounded-xl shadow-md transition flex items-center gap-2">
                             <i data-lucide="file-edit" class="w-5 h-5"></i> Daftar Sekarang
                         </button>
-                        <button onclick="switchTab('cek')" class="px-6 py-3.5 bg-emerald-900/60 hover:bg-emerald-900 border border-emerald-400/30 text-white font-semibold rounded-xl transition flex items-center gap-2">
+                        <button type="button" onclick="switchTab('cek')" class="px-6 py-3.5 bg-emerald-900/60 hover:bg-emerald-900 border border-emerald-400/30 text-white font-semibold rounded-xl transition flex items-center gap-2">
                             <i data-lucide="search" class="w-5 h-5"></i> Cek Status Pendaftaran
                         </button>
                     </div>
@@ -115,19 +111,19 @@
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <p class="text-xs font-semibold text-slate-500 uppercase">Total Pendaftar</p>
-                    <p id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">-</p>
+                    <p id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <p class="text-xs font-semibold text-slate-500 uppercase">Jalur Prestasi</p>
-                    <p id="stat-prestasi" class="text-3xl font-extrabold text-emerald-700 mt-1">-</p>
+                    <p id="stat-prestasi" class="text-3xl font-extrabold text-emerald-700 mt-1">0</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <p class="text-xs font-semibold text-slate-500 uppercase">Jalur Reguler</p>
-                    <p id="stat-reguler" class="text-3xl font-extrabold text-teal-700 mt-1">-</p>
+                    <p id="stat-reguler" class="text-3xl font-extrabold text-teal-700 mt-1">0</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <p class="text-xs font-semibold text-slate-500 uppercase">Terverifikasi</p>
-                    <p id="stat-verified" class="text-3xl font-extrabold text-blue-700 mt-1">-</p>
+                    <p id="stat-verified" class="text-3xl font-extrabold text-blue-700 mt-1">0</p>
                 </div>
             </div>
 
@@ -328,7 +324,7 @@
 
                 <div class="pt-4 border-t border-slate-200 flex justify-between items-center no-print">
                     <span class="text-xs text-slate-500">Simpan atau cetak kartu ini untuk dibawa saat verifikasi fisik.</span>
-                    <button onclick="window.print()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl flex items-center gap-2">
+                    <button type="button" onclick="window.print()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl flex items-center gap-2">
                         <i data-lucide="printer" class="w-4 h-4"></i> Cetak Kartu
                     </button>
                 </div>
@@ -369,19 +365,19 @@
                         <p class="text-xs text-slate-500">Kelola data pendaftar, cek berkas, dan tentukan kelulusan.</p>
                     </div>
                     <div class="flex flex-wrap gap-2 no-print">
-                        <button onclick="printRekapAdmin()" class="px-3.5 py-2 bg-slate-800 text-white hover:bg-slate-900 font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
+                        <button type="button" onclick="printRekapAdmin()" class="px-3.5 py-2 bg-slate-800 text-white hover:bg-slate-900 font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
                             <i data-lucide="printer" class="w-4 h-4"></i> Print Out
                         </button>
-                        <button onclick="downloadPDFAdmin()" class="px-3.5 py-2 bg-rose-600 text-white hover:bg-rose-700 font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
+                        <button type="button" onclick="downloadPDFAdmin()" class="px-3.5 py-2 bg-rose-600 text-white hover:bg-rose-700 font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
                             <i data-lucide="file-text" class="w-4 h-4"></i> PDF
                         </button>
-                        <button onclick="downloadWordAdmin()" class="px-3.5 py-2 bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
+                        <button type="button" onclick="downloadWordAdmin()" class="px-3.5 py-2 bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs sm:text-sm rounded-xl flex items-center gap-1.5 transition">
                             <i data-lucide="file-type-2" class="w-4 h-4"></i> Word (.doc)
                         </button>
-                        <button onclick="exportCSV()" class="px-3.5 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-xs sm:text-sm rounded-xl border border-emerald-200 flex items-center gap-1.5 transition">
+                        <button type="button" onclick="exportCSV()" class="px-3.5 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold text-xs sm:text-sm rounded-xl border border-emerald-200 flex items-center gap-1.5 transition">
                             <i data-lucide="download" class="w-4 h-4"></i> CSV
                         </button>
-                        <button onclick="logoutAdmin()" class="px-3.5 py-2 bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold text-xs sm:text-sm rounded-xl border border-rose-200 transition">
+                        <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold text-xs sm:text-sm rounded-xl border border-rose-200 transition">
                             Keluar
                         </button>
                     </div>
@@ -439,58 +435,73 @@
                 <textarea id="modal-catatan" rows="2" placeholder="Contoh: Silakan daftar ulang pada tanggal 10 Juli..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
             </div>
             <div class="flex justify-end gap-2 pt-2">
-                <button onclick="tutupModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
-                <button onclick="simpanVerifikasi()" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800">Simpan Status</button>
+                <button type="button" onclick="tutupModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+                <button type="button" onclick="simpanVerifikasi()" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800">Simpan Status</button>
             </div>
         </div>
     </div>
 
     <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
     <script>
-        // Inisialisasi Icon
-        lucide.createIcons();
-
-        // Cek apakah API Key sudah diisi
-        if (SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
-            document.getElementById('config-warning').classList.remove('hidden');
-        }
-
         let dataPendaftarGlobal = [];
 
-        // Navigasi Tab SPA (Bebas Error 404 di GitHub Pages)
-        function switchTab(tabName) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-            document.getElementById(view-${tabName}).classList.remove('hidden');
+        function renderIconsSafe() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Lucide gagal dirender:', err.message);
+            }
+        }
 
-            document.querySelectorAll('.nav-btn').forEach(btn => {
+        function switchTab(tabName) {
+            const sections = document.querySelectorAll('.view-section');
+            sections.forEach(function (el) {
+                el.classList.add('hidden');
+            });
+
+            const targetSection = document.getElementById('view-' + tabName);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(function (btn) {
                 btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-sm');
                 btn.classList.add('text-slate-600');
             });
-            const activeBtn = document.getElementById(nav-${tabName});
+
+            const activeBtn = document.getElementById('nav-' + tabName);
             if (activeBtn) {
                 activeBtn.classList.add('bg-white', 'text-emerald-700', 'shadow-sm');
                 activeBtn.classList.remove('text-slate-600');
             }
-            document.getElementById('mobile-nav').value = tabName;
+
+            renderIconsSafe();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (tabName === 'beranda') loadStatistik();
             if (tabName === 'admin') checkAdminSession();
         }
 
-        // Load Statistik Real-time untuk Beranda
         async function loadStatistik() {
-            if (SUPABASE_URL.includes('YOUR_PROJECT_ID')) return;
-            const { data, error } = await sb.from('pendaftar_ppdb').select('jalur_pendaftaran, status_seleksi');
-            if (!error && data) {
-                document.getElementById('stat-total').innerText = data.length;
-                document.getElementById('stat-prestasi').innerText = data.filter(d => d.jalur_pendaftaran === 'Prestasi' || d.jalur_pendaftaran === 'Tahfidz').length;
-                document.getElementById('stat-reguler').innerText = data.filter(d => d.jalur_pendaftaran === 'Reguler').length;
-                document.getElementById('stat-verified').innerText = data.filter(d => d.status_seleksi !== 'Menunggu Verifikasi').length;
+            if (!sb) return;
+            try {
+                const { data, error } = await sb.from('pendaftar_ppdb').select('jalur_pendaftaran, status_seleksi');
+                if (!error && Array.isArray(data)) {
+                    document.getElementById('stat-total').innerText = data.length;
+                    document.getElementById('stat-prestasi').innerText = data.filter(d => d.jalur_pendaftaran === 'Prestasi' || d.jalur_pendaftaran === 'Tahfidz').length;
+                    document.getElementById('stat-reguler').innerText = data.filter(d => d.jalur_pendaftaran === 'Reguler').length;
+                    document.getElementById('stat-verified').innerText = data.filter(d => d.status_seleksi !== 'Menunggu Verifikasi').length;
+                }
+            } catch (err) {
+                console.warn('Gagal memuat statistik:', err.message);
             }
         }
 
-        // Helper Upload File ke Supabase Storage
         async function uploadBerkas(file, folder, nisn) {
+            if (!sb) throw new Error('Konfigurasi Supabase belum diisi.');
             if (!file) return null;
             if (file.size > 2 * 1024 * 1024) throw new Error(Ukuran file ${file.name} melebihi batas maksimal 2MB.);
             const ext = file.name.split('.').pop();
@@ -501,9 +512,13 @@
             return data.publicUrl;
         }
 
-        // Handle Submit Formulir Pendaftaran
         document.getElementById('form-ppdb').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!sb) {
+                alert('Silakan isi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu di dalam index.html.');
+                return;
+            }
+
             const btn = document.getElementById('btn-submit-daftar');
             btn.disabled = true;
             btn.innerHTML = 'Mengunggah Berkas & Menyimpan Data...';
@@ -512,7 +527,6 @@
                 const formData = new FormData(e.target);
                 const payload = Object.fromEntries(formData.entries());
 
-                // Upload 3 berkas secara paralel
                 const [urlFoto, urlKk, urlSkl] = await Promise.all([
                     uploadBerkas(document.getElementById('file-foto').files[0], 'foto', payload.nisn),
                     uploadBerkas(document.getElementById('file-kk').files[0], 'kk', payload.nisn),
@@ -540,13 +554,17 @@
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i data-lucide="send" class="w-5 h-5"></i> Kirim Formulir Pendaftaran';
-                lucide.createIcons();
+                renderIconsSafe();
             }
         });
 
-        // Handle Cek Status & Cetak Bukti
         document.getElementById('form-cek').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!sb) {
+                alert('Silakan isi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu di dalam index.html.');
+                return;
+            }
+
             const keyword = document.getElementById('input-cari-nisn').value.trim();
             const { data, error } = await sb
                 .from('pendaftar_ppdb')
@@ -572,21 +590,35 @@
             document.getElementById('hasil-cek-container').classList.remove('hidden');
         });
 
-        // ==================== LOGIKA ADMIN / PANITIA ====================
         async function checkAdminSession() {
-            const { data: { session } } = await sb.auth.getSession();
-            if (session) {
-                document.getElementById('admin-login-box').classList.add('hidden');
-                document.getElementById('admin-dashboard-box').classList.remove('hidden');
-                loadDataAdmin();
-            } else {
+            if (!sb) {
                 document.getElementById('admin-login-box').classList.remove('hidden');
                 document.getElementById('admin-dashboard-box').classList.add('hidden');
+                return;
+            }
+
+            try {
+                const { data: { session } } = await sb.auth.getSession();
+                if (session) {
+                    document.getElementById('admin-login-box').classList.add('hidden');
+                    document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                    loadDataAdmin();
+                } else {
+                    document.getElementById('admin-login-box').classList.remove('hidden');
+                    document.getElementById('admin-dashboard-box').classList.add('hidden');
+                }
+            } catch (err) {
+                console.warn('Gagal memeriksa sesi admin:', err.message);
             }
         }
 
         document.getElementById('form-admin-login').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!sb) {
+                alert('Silakan isi SUPABASE_URL dan SUPABASE_ANON_KEY terlebih dahulu di dalam index.html.');
+                return;
+            }
+
             const email = document.getElementById('admin-email').value;
             const password = document.getElementById('admin-password').value;
             const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -598,11 +630,14 @@
         });
 
         async function logoutAdmin() {
-            await sb.auth.signOut();
+            if (sb) {
+                await sb.auth.signOut();
+            }
             checkAdminSession();
         }
 
         async function loadDataAdmin() {
+            if (!sb) return;
             const { data, error } = await sb.from('pendaftar_ppdb').select('*').order('created_at', { ascending: false });
             if (error) return;
             dataPendaftarGlobal = data;
@@ -638,7 +673,7 @@
                         }">${row.status_seleksi}</span>
                     </td>
                     <td class="p-3 text-right no-print">
-                        <button onclick="bukaModal('${row.id}', '${row.nama_lengkap}', '${row.status_seleksi}', '${row.catatan_panitia || ''}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg">
+                        <button type="button" onclick="bukaModal('${row.id}', '${row.nama_lengkap}', '${row.status_seleksi}', '${row.catatan_panitia || ''}')" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg">
                             Verifikasi
                         </button>
                     </td>
@@ -659,6 +694,7 @@
         }
 
         async function simpanVerifikasi() {
+            if (!sb) return;
             const id = document.getElementById('modal-id-siswa').value;
             const status_seleksi = document.getElementById('modal-status').value;
             const catatan_panitia = document.getElementById('modal-catatan').value;
@@ -730,6 +766,10 @@
             if (!html) return;
 
             const printWin = window.open('', '_blank', 'width=1024,height=768');
+            if (!printWin) {
+                alert('Popup diblokir browser. Izinkan popup untuk mencetak rekap.');
+                return;
+            }
             printWin.document.write(`
                 <!DOCTYPE html>
                 <html>
@@ -820,8 +860,14 @@
             document.body.removeChild(link);
         }
 
-        // Load awal statistik saat halaman dibuka
-        loadStatistik();
+        window.addEventListener('DOMContentLoaded', function () {
+            if (!sb) {
+                const warn = document.getElementById('config-warning');
+                if (warn) warn.classList.remove('hidden');
+            }
+            renderIconsSafe();
+            loadStatistik();
+        });
     </script>
 </body>
 </html>
